@@ -9,6 +9,8 @@ Please prefix each entry with one of:
 - [breaking change] UploadDaemon instances started from a network logon (e.g. PowerShell remoting, WinRM or SSH sessions) can no longer trigger an immediate upload in an already running UploadDaemon. The upload happens at its next scheduled interval instead
 - [fix] UploadDaemon crashed with an `UnauthorizedAccessException` when another instance was running elevated or as a different user (e.g. as a service). The running daemon must be restarted for the fix to take full effect
 - [fix] .NET Framework subprocesses were not traced when UploadDaemon was active. The fix listed for v26.8.0 was not part of that release
+- [fix] The release did not contain the Commander, which is needed to start and end test cases for Testwise Coverage
+- [fix] The release did not contain the files to install the UploadDaemon as a Windows service (missing since v24.2.0)
 
 # v26.8.0
 - [breaking change] Removed feature to upload raw .NET trace files
