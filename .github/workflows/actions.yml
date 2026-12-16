@@ -96,6 +96,13 @@ jobs:
             cp ./Profiler/Profiler.example.yml teamscale_dotnet_profiler
 
             rsync -avz ./Profiler/bin/Release/UploadDaemon teamscale_dotnet_profiler/ --exclude='*.pdb'
+            rsync -avz ./UploadDaemon/service teamscale_dotnet_profiler/UploadDaemon/
+
+            # no leading slash in the exclude pattern: Git Bash would convert it to a Windows path for the native rsync
+            rsync -avz ./Profiler/bin/Release/Commander/ teamscale_dotnet_profiler/Commander/ --exclude='*.pdb' --exclude='Server/'
+            # Commander.Server is an SDK-style project, so its output is nested below <configuration>/<target framework>
+            mkdir teamscale_dotnet_profiler/Commander/Server
+            rsync -avz ./Profiler/bin/Release/Commander/Server/Release/net6.0/ teamscale_dotnet_profiler/Commander/Server/ --exclude='*.pdb'
 
             mkdir teamscale_dotnet_profiler/Tools
             rsync -avz ./Profiler/bin/Release/DumpPdb/ teamscale_dotnet_profiler/Tools/ --exclude='*.pdb'
